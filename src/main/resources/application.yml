@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: agent-project-java
+
+agent:
+  llm:
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: ${DASHSCOPE_API_KEY:}
+    chat-model: qwen3-max
+    embedding-model: text-embedding-v4
+    temperature: 0.3
+  rag:
+    knowledge-path: data
+    external-data-path: data/external/records.csv
+    top-k: 3
+    chunk-size: 200
+    chunk-overlap: 20
+    allowed-file-types:
+      - txt
+      - pdf
+  prompts:
+    main-path: prompts/main_prompt.txt
+    rag-path: prompts/rag_summarize.txt
+    report-path: prompts/report_prompt.txt
+    answer-render-path: classpath:agent-prompts/general-answer.txt
+    report-render-path: classpath:agent-prompts/report-render.txt
